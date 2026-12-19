@@ -3,8 +3,6 @@
 在 Discord 頻道貼上影片網址，機器人就會自動用 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 下載到電腦裡。
 支援 **YouTube**、**Bilibili**、**TwitCasting**，包含直播從頭錄、會員限定影片（cookies）、聊天室紀錄、分P選擇等功能。
 
-![在 Discord 貼上網址後的下載流程](docs/images/01_download_flow.png)
-
 ---
 
 ## 功能特色
@@ -44,8 +42,6 @@
 
 - 網址含 `?p=` 時只下載該分P。
 - 多P影片會列出各分P標題，回覆 `1`、`1~3`、`1/3/5`、`all` 等格式選擇要下載的分P（也接受全形字元）。
-
-![Bilibili 分P選擇](docs/images/04_bilibili_parts.png)
 
 ### Cookies 容錯（會員限定／需要登入的影片）
 
@@ -105,18 +101,13 @@ TwitCasting 影片密碼會在 log 中自動遮蔽為 `******`。
 1. 到 [Discord Developer Portal](https://discord.com/developers/applications) → **New Application**。
 2. 左側 **Bot** → **Reset Token**，複製 Token（只會顯示一次，**請勿外流**）。
 3. 同一頁往下，開啟 **MESSAGE CONTENT INTENT**（必須，否則讀不到網址）。
-
-   ![開啟 Message Content Intent](docs/images/02_message_content_intent.png)
-
 4. 左側 **OAuth2 → URL Generator**：Scopes 勾選 `bot`，Bot Permissions 勾選
    `View Channels`、`Send Messages`、`Read Message History`、`Add Reactions`，用產生的網址把機器人邀請到你的伺服器。
 5. Discord 設定 → 進階 → 開啟 **開發者模式**，對要監聽的頻道按右鍵 → **複製頻道 ID**。
 
 ## 設定
 
-執行 `discord_yt-dlp_設定精靈.bat`，第一次會要求輸入 Token 與頻道 ID，之後可用選單修改各項設定：
-
-![設定精靈](docs/images/03_setup_wizard.png)
+執行 `discord_yt-dlp_設定精靈.bat`，第一次會要求輸入 Token 與頻道 ID，之後可用選單修改各項設定。
 
 設定會存在 `discord_yt-dlp\discord_yt-dlp.json`（含中文註解的 JSONC 格式），也可以直接用文字編輯器修改。
 所有設定項目與說明請參考 [`discord_yt-dlp.example.json`](discord_yt-dlp.example.json)。
@@ -126,9 +117,6 @@ TwitCasting 影片密碼會在 log 中自動遮蔽為 `******`。
 ## 使用
 
 1. 執行 `discord_yt-dlp.bat` 啟動機器人，看到「已上線」即可。
-
-   ![主控台畫面](docs/images/05_console.png)
-
 2. 在監聽的頻道貼上影片網址。
 3. 下載完成的檔案位於程式資料夾的 `downloads\`。
 
