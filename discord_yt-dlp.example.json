@@ -1,0 +1,81 @@
+// discord_yt-dlp 設定檔（可使用 // 中文註解，程式讀取時會自動忽略）
+// 修改後需重新啟動機器人；也可以執行 discord_yt-dlp_設定精靈.py 修改
+{
+    // Discord 機器人 Token（Developer Portal → Bot → Reset Token 取得）
+    // 含有登入權限，請勿分享或上傳到公開位置
+    "DISCORD_TOKEN": "YOUR_DISCORD_TOKEN_HERE",
+
+    // 監聽的頻道 ID（Discord 開啟開發者模式後，對頻道按右鍵 → 複製頻道 ID）
+    "LISTEN_CHANNEL_ID": 0,
+
+    // 出錯時要 tag 的使用者 ID，可填多個，例如 [1234, 5678]
+    // 留空 [] 則 tag 貼連結的人
+    "ERROR_MENTION_USER_IDS": [],
+
+    // 外部程式路徑：相對路徑以程式所在資料夾為基準，也可填絕對路徑
+    // 指定的位置找不到時，會改用系統 PATH 中的程式
+    "TOOL_PATHS": {
+        "yt-dlp": "yt-dlp.exe",  // 下載核心（必要）
+        "ffmpeg": "ffmpeg.exe",  // 合併影音（必要）
+        "ffprobe": "ffprobe.exe",  // post_live 長度比對用
+        "deno": "deno.exe"  // YouTube JS 挑戰用
+    },
+
+    // yt-dlp 是否每天自動檢查更新（true / false）
+    // 有下載進行中時，新任務先等待，目前的下載全部結束後才更新
+    "YTDLP_AUTO_UPDATE": true,
+
+    // 每天自動更新的時間（24 小時制 HH:MM）
+    "YTDLP_UPDATE_TIME": "05:00",
+
+    // 各平台的 cookies 檔（Netscape 格式），相對路徑以程式所在資料夾為基準
+    // 程式只會複製使用，不會改寫原檔；檔案不存在時該來源會自動略過
+    "COOKIE_FILES": {
+        "youtube": "cookies.txt",  // YouTube
+        "bilibili": "bilibili_cookies.txt",  // Bilibili
+        "twitcasting": "twitcasting_cookies.txt"  // TwitCasting
+    },
+
+    // 各平台的 cookies 嘗試順序，由左至右
+    // "cookies.txt" = 該平台在 COOKIE_FILES 指定的檔案，"none" = 不帶 cookies
+    // 其他為瀏覽器名稱：brave、chrome、chromium、edge、firefox、opera、safari、vivaldi、whale
+    // 可指定瀏覽器設定檔，例如 "firefox:default-release"、"chrome:Profile 1"
+    // 沒寫 "none" 時，會自動在最後補上 "none" 當最後備援
+    "COOKIE_SOURCE_ORDER": {
+        "youtube": ["firefox", "cookies.txt", "chrome", "edge"],  // YouTube
+        "bilibili": ["cookies.txt", "firefox"],  // Bilibili
+        "twitcasting": ["cookies.txt", "firefox"]  // TwitCasting
+    },
+
+    // 各平台是否使用 cookies（true / false），啟用時套用上面該平台的嘗試順序
+    "PLATFORM_COOKIES": {
+        "youtube": true,  // YouTube
+        "bilibili": false,  // Bilibili
+        "twitcasting": false  // TwitCasting
+    },
+
+    // 同時下載數上限（1~20），超過的任務會排隊
+    "MAX_CONCURRENT_DOWNLOADS": 3,
+
+    // 下載 log 保留天數，每天 00:00 清理（log 位於 discord_yt-dlp\logs）
+    "LOG_RETENTION_DAYS": 7,
+
+    // post_live（剛結束、處理中的直播）下載後，每隔幾小時複查一次
+    "POST_LIVE_CHECK_INTERVAL_HOURS": 3,
+
+    // post_live 最長追蹤時數，超過仍未轉為 was_live 就停止並通知
+    "POST_LIVE_MAX_TRACK_HOURS": 72,
+
+    // post_live 長度誤差：與 YouTube 長度相差超過幾 %，就重新下載
+    // 與下方秒數任一條件超過就重抓
+    "POST_LIVE_TOLERANCE_PERCENT": 1,
+
+    // post_live 長度誤差：與 YouTube 長度相差超過幾秒，就重新下載
+    "POST_LIVE_TOLERANCE_SECONDS": 5,
+
+    // TwitCasting 直播剛結束「錄影正在編碼中」時，每隔幾分鐘重試
+    "TWITCASTING_ENCODING_RETRY_MINUTES": 20,
+
+    // TwitCasting 錄影編碼中最長等待時數，超過就放棄並通知
+    "TWITCASTING_ENCODING_MAX_HOURS": 12
+}

@@ -1,0 +1,33 @@
+# ===== 隱私／機密資料：絕對不要上傳 =====
+# 設定檔（含 Discord Token、頻道 ID、使用者 ID）
+discord_yt-dlp/
+discord_yt-dlp.json
+discord_yt-dlp.json.bak
+*.json.bak
+# 下載紀錄、狀態、心跳檔
+processed_ids_dlp.txt
+discord_yt-dlp_post_live.json
+discord_yt-dlp_state.json
+monitor_heartbeat.json
+# 下載 log
+logs/
+*.log
+# cookies（含登入工作階段）
+*cookies*.txt
+_cookie_tmp/
+# 舊版本程式（早期版本寫死了 Token）
+歷代版本/
+# 下載的影片
+downloads/
+
+# ===== 外部執行檔（請自行下載）=====
+*.exe
+
+# ===== Python / 系統 =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+Thumbs.db
+desktop.ini
+.DS_Store
